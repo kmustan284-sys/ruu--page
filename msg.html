@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ruwaa 💫</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: black;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  overflow: hidden;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Container */
+#container {
+  position: relative;
+  text-align: center;
+  max-width: 500px;
+  padding: 40px 20px;
+  border-radius: 15px;
+  overflow: hidden;
+  z-index: 10;
+  background: rgba(0,0,0,0.3);
+  box-shadow: 0 0 20px rgba(255,255,255,0.1);
+}
+
+/* Heading */
+h1 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  text-shadow: 0 0 8px #fff;
+}
+
+/* Message */
+.message {
+  font-size: 1.2rem;
+  margin: 20px 0;
+  min-height: 60px;
+  opacity: 1;
+  white-space: pre-wrap;
+  transition: opacity 0.5s;
+  z-index: 20;
+  position: relative;
+}
+
+/* Buttons */
+button {
+  padding: 10px 20px;
+  font-size: 1rem;
+  margin-top: 15px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #bb377d;
+  color: #fff;
+  box-shadow: 0 0 10px #fff;
+  transition: transform 0.2s;
+  z-index: 20;
+  position: relative;
+}
+button:hover { transform: scale(1.05); }
+
+/* Teddy Bear */
+#teddy {
+  display: inline-block;
+  font-size: 1.5rem;
+  margin-left: 10px;
+  transition: transform 0.2s, text-shadow 0.2s;
+  cursor: pointer;
+}
+.teddy-glow {
+  text-shadow: 0 0 8px #ff69b4, 0 0 15px #ff69b4, 0 0 20px #ff69b4;
+}
+
+/* Waves */
+.wave, .wave2 {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 200px;
+  border-radius: 43%;
+  opacity: 0.1;
+  transition: transform 0.5s ease-in-out;
+}
+.wave { background: rgba(255,255,255,0.05); animation: waveMove 8s linear infinite; z-index: 5;}
+.wave2 { background: rgba(255,255,255,0.08); animation: waveMove 12s linear infinite; z-index: 6;}
+@keyframes waveMove {
+  0% { transform: translateX(0) translateY(0);}
+  50% { transform: translateX(-25%) translateY(5px);}
+  100% { transform: translateX(-50%) translateY(0);}
+}
+
+/* Stars */
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  pointer-events: none;
+  animation: twinkle 2s infinite alternate, moveStar linear infinite;
+}
+@keyframes twinkle {
+  from {opacity: 0.3; transform: scale(0.5);}
+  to {opacity: 1; transform: scale(1.2);}
+}
+@keyframes moveStar {
+  0% { transform: translateY(0) translateX(0);}
+  100% { transform: translateY(-20px) translateX(20px);}
+}
+
+/* Shooting Stars */
+.shooting-star {
+  position: absolute;
+  width: 2px;
+  height: 80px;
+  background: linear-gradient(45deg, white, rgba(255,255,255,0));
+  opacity: 0;
+  transform: rotate(45deg);
+}
+
+/* Heart animation */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  opacity: 0.7;
+  animation: floatUp 6s linear forwards;
+  pointer-events: none;
+  transform: rotate(0deg);
+}
+@keyframes floatUp {
+  0% {transform: translateY(0) rotate(0deg) scale(1);}
+  100% {transform: translateY(-800px) rotate(360deg) scale(1.5);}
+}
+
+/* Sparkle */
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.8;
+  pointer-events: none;
+  animation: twinkle 1s infinite alternate;
+}
+
+/* Responsive */
+@media(max-width: 600px){
+  h1 { font-size: 1.5rem; }
+  .message { font-size: 1rem; min-height: 50px; }
+  button { font-size: 0.9rem; padding: 8px 15px; }
+  #teddy { font-size: 1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<div id="container">
+  <h1>Hey Ruwaa 💫</h1>
+  <div class="message" id="message">I have a message for you…</div>
+  <button id="nextBtn">Next <span id="teddy">🧸</span></button>
+  <button id="ruwaamode" style="display:none;">💖 Ruwaa Mode</button>
+  <div class="wave" id="wave1"></div>
+  <div class="wave2" id="wave2"></div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_f5e3b2e28b.mp3?filename=soft-piano-114158.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Messages
+const messages = [
+  "I hope you’re having a lovely day 🙂",
+  "I just wanted to tell you… you’re always on my mind 💫",
+  "Talking to you makes everything brighter ☺️",
+  "I may not say it often, but you’re special to me ❤️",
+  "Every little thing about you fascinates me…",
+  "I'm sorry for what I did last night... just wanted to give you a little surprise 🙃😉"
+];
+
+let currentMsg = 0;
+const messageEl = document.getElementById('message');
+const nextBtn = document.getElementById('nextBtn');
+const teddy = document.getElementById('teddy');
+const ruwaaBtn = document.getElementById('ruwaamode');
+const bgMusic = document.getElementById('bgMusic');
+const wave1 = document.getElementById('wave1');
+const wave2 = document.getElementById('wave2');
+
+// Typing effect
+function typeMessage(text){
+  messageEl.textContent = '';
+  let i = 0;
+  const typing = setInterval(()=>{
+    messageEl.textContent += text[i];
+    i++;
+    if(i>=text.length){
+      clearInterval(typing);
+    }
+  }, 40);
+}
+
+// Floating stars
+for(let i=0;i<100;i++){
+  const star = document.createElement('div');
+  star.className='star';
+  star.style.width = star.style.height = Math.random()*3+1+'px';
+  star.style.left = Math.random()*100+'%';
+  star.style.top = Math.random()*100+'%';
+  star.style.animationDuration = (1+Math.random()*3)+'s';
+  document.body.appendChild(star);
+}
+
+// Shooting stars
+setInterval(()=>{
+  const shoot = document.createElement('div');
+  shoot.className='shooting-star';
+  shoot.style.top = Math.random()*50 + '%';
+  shoot.style.left = Math.random()*80 + '%';
+  document.body.appendChild(shoot);
+  shoot.style.opacity = 1;
+  shoot.style.transition = 'all 1s linear';
+  shoot.style.transform = 'translate(200px,200px) rotate(45deg)';
+  setTimeout(()=>{ shoot.remove(); },1000);
+}, 3000);
+
+// Floating hearts
+function createHeart(x, y){
+  const heart = document.createElement('div');
+  heart.className='heart';
+  heart.textContent='💖';
+  heart.style.left = x+'px';
+  heart.style.top = y+'px';
+  heart.style.fontSize = (15 + Math.random()*25)+'px';
+  heart.style.animationDuration = (3+Math.random()*3)+'s';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+
+  const sparkle = document.createElement('div');
+  sparkle.className='sparkle';
+  sparkle.style.left = x + Math.random()*20 - 10 + 'px';
+  sparkle.style.top = y + Math.random()*20 - 10 + 'px';
+  document.body.appendChild(sparkle);
+  setTimeout(()=>sparkle.remove(),1000);
+}
+
+// Mouse/touch hearts
+document.body.addEventListener('mousemove', e => createHeart(e.clientX, e.clientY));
+document.body.addEventListener('touchstart', e => createHeart(e.touches[0].clientX, e.touches[0].clientY));
+
+// Next Button click
+nextBtn.addEventListener('click', ()=>{
+  if(bgMusic.paused) bgMusic.play();
+
+  // Teddy wiggle
+  teddy.style.transform = 'rotate(-20deg)';
+  teddy.classList.add('teddy-glow');
+  setTimeout(()=>{
+    teddy.style.transform='rotate(0deg)';
+    teddy.classList.remove('teddy-glow');
+  },200);
+
+  // Wave animation
+  wave1.style.transform = 'translateY(-20px)';
+  wave2.style.transform = 'translateY(-15px)';
+  setTimeout(()=>{
+    wave1.style.transform = 'translateY(0)';
+    wave2.style.transform = 'translateY(0)';
+  },500);
+
+  // Fade out message
+  messageEl.style.opacity = 0;
+  setTimeout(()=>{
+    currentMsg++;
+    typeMessage(messages[currentMsg]);
+    messageEl.style.opacity = 1;
+    if(currentMsg === messages.length - 1){
+      nextBtn.style.display = 'none';
+      ruwaaBtn.style.display = 'inline-block';
+    }
+  },500);
+});
+
+// Ruwaa Mode click
+ruwaaBtn.addEventListener('click', ()=>{
+  typeMessage(messages[messages.length - 1]);
+  for(let i=0;i<50;i++){
+    createHeart(Math.random()*window.innerWidth, window.innerHeight);
+  }
+});
+
+// Initialize first message
+typeMessage(messages[0]);
+</script>
+</body>
+</html>
